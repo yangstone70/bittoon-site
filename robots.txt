@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bittoon.co.kr/sitemap.xml
