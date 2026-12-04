@@ -108,10 +108,31 @@
     $(`#toon-${name}`).innerHTML = toonHTML(name);
   }
 
+  /* ---------------- back button (Android) closes overlays instead of leaving the site ---------------- */
+  let histPushed = false, savedY = 0;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function pushOverlay() {
+    savedY = scrollY;
+    if (!histPushed) { history.pushState({ btOverlay: 1 }, ""); histPushed = true; }
+  }
+  function popOverlay(fromPop) {
+    if (!fromPop && histPushed) { histPushed = false; history.back(); }
+    if (fromPop) histPushed = false;
+    const y = savedY;
+    scrollTo(0, y); requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 80);
+  }
+  addEventListener("popstate", () => {
+    if (!histPushed) return;
+    if (!lb.hidden) close(true);
+    else if (!fs.hidden) closeFS(true);
+    else histPushed = false;
+  });
+
   /* ---------------- fullscreen reader (CSS overlay; works on iOS too) ---------------- */
   const fs = $("#fs"), fsBody = $("#fsBody");
   let fsReturn = null; // {node, parent, next} for book
   function openFS(kind) {
+    pushOverlay();
     fs.hidden = false; document.body.classList.add("lb-open");
     if (kind === "book") {
       const book = $("#book");
@@ -129,19 +150,20 @@
     }
     $(".fs-close").focus();
   }
-  function closeFS() {
+  function closeFS(fromPop) {
     if (fs.hidden) return;
     if (fsReturn) {
       fsReturn.parent.insertBefore(fsReturn.node, fsReturn.next);
       fsReturn = null; renderBook(bp);
     } else fsBody.innerHTML = "";
     fs.hidden = true; document.body.classList.remove("lb-open");
+    popOverlay(fromPop === true);
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-fs]");
     if (b && !b.closest(".fs-body")) openFS(b.dataset.fs);
   });
-  $(".fs-close").addEventListener("click", closeFS);
+  $(".fs-close").addEventListener("click", () => closeFS());
 
   /* ---------------- intro art ---------------- */
   const heroIds = ["bittoon-011", "bittoon-034", "bittoon-013", "bittoon-032", "bittoon-009"];
@@ -242,6 +264,7 @@
     thumbs.innerHTML = set.n.map((f, i) => `<button data-i="${i}" aria-label="${i + 1}번째 그림"><img src="w/${set.id}/t${f}.jpg" alt="" loading="lazy"></button>`).join("");
     thumbs.hidden = n < 2;
     $$(".lb-arrow", lb).forEach(a => a.hidden = n < 2);
+    pushOverlay();
     lb.hidden = false; document.body.classList.add("lb-open");
     if (set.video) {
       lbImg.hidden = true; lbVid.hidden = false;
@@ -267,10 +290,12 @@
     const on = thumbs.children[idx]; if (on) hScroll(thumbs, on);
     if (idx + 1 < n) new Image().src = `w/${cur.id}/${cur.n[idx + 1]}.jpg`;
   }
-  function close() {
+  function close(fromPop) {
+    if (lb.hidden) return;
     lb.hidden = true; document.body.classList.remove("lb-open");
     lbImg.removeAttribute("src"); lbVid.pause(); lbVid.removeAttribute("src"); lbVid.load();
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+    popOverlay(fromPop === true);
   }
   lb.addEventListener("click", e => {
     if (e.target.closest("[data-close]")) return close();

@@ -367,3 +367,8 @@ body.lb-open{overflow:hidden}
 }
 .a-work.feat .im{border:2px solid var(--ink);background:#17171b}
 .a-work .now-n{background:var(--sun);color:var(--ink)}
+/* close buttons: always visible on any background */
+.lb-close{right:12px;top:12px;width:46px;height:46px;border-radius:50%;background:#1b1b1f;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #000,0 4px 14px rgba(0,0,0,.45);font-size:28px;font-weight:700;display:grid;place-items:center;padding:0}
+.lb-close:hover{background:var(--sun);color:var(--ink)}
+.fs-close{border:2px solid #1b1b1f;box-shadow:0 0 0 2px #fff;color:var(--ink);font-size:15px;padding:8px 18px}
+@media (max-width:720px){.lb-close{position:fixed;right:10px;top:10px;width:50px;height:50px;font-size:30px}}
