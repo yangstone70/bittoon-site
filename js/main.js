@@ -41,7 +41,9 @@
     if (w.kind === "mvideo") return openLB({ title: w.title, meta, desc: w.desc, video: w.video, poster: coverOf(w), imgs: [], vlabel: "영상 · 3분 13초" }, 0);
     return openLB({
       title: w.title, meta, desc: w.desc || (w.full ? "작품 전문을 수록했습니다." : ""),
-      imgs: w.n.map(f => `w/${w.id}/${f}.jpg`), thumbs: w.n.map(f => `w/${w.id}/t${f}.jpg`),
+      // an entry may point into another folder ("bittoon-027/001") when several units were merged
+      imgs: w.n.map(f => f.includes("/") ? `w/${f}.jpg` : `w/${w.id}/${f}.jpg`),
+      thumbs: w.n.map(f => f.includes("/") ? `w/${f.replace("/", "/t")}.jpg` : `w/${w.id}/t${f}.jpg`),
       video: w.video, poster: w.video ? coverOf(w) : "", vlabel: "플래시 애니메이션 · 영상으로 변환해 수록"
     }, 0);
   }
