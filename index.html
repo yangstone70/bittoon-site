@@ -7,15 +7,15 @@
 <meta name="description" content="빛툰(BitToon)은 2006년 창업한 만화 전문 출판사입니다. 정책·홍보만화, 학습·역사만화, 특수학교 교과서 삽화를 기획부터 채색까지 제작합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="빛툰 BitToon">
-<meta property="og:description" content="정책만화 · 학습·역사만화 · 교과서 삽화 전문 출판사 — 카툰K-공감 2027년 1월호 시안 공개">
-<meta property="og:image" content="https://bittoon.co.kr/feature/book-cover.jpg">
+<meta property="og:description" content="정책만화 · 학습·역사만화 · 교과서 삽화 전문 만화 출판사">
+<meta property="og:image" content="https://bittoon.co.kr/w/bittoon-011/cover.jpg">
 <meta property="og:url" content="https://bittoon.co.kr/">
 <link rel="canonical" href="https://bittoon.co.kr/">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1b1f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffc530'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261207">
+<link rel="stylesheet" href="css/style.css?v=20261208d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,114 +38,25 @@
 <body>
 
 <header class="nav" id="top">
-  <a class="logo" href="#now" aria-label="빛툰 홈">
+  <a class="logo" href="#top" aria-label="빛툰 홈">
     <span class="logo-dot" aria-hidden="true"></span>
     <span class="logo-ko">빛툰</span><span class="logo-en">BitToon</span>
   </a>
   <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
   <nav class="nav-links">
-    <a href="#now" class="nav-now"><i></i>NOW</a>
     <a href="#works">빛툰 포트폴리오</a>
-    <a href="#artists">협력 작가</a>
+    <a href="#artists">작가진</a>
     <a href="#history">회사 소개</a>
     <a href="#contact" class="nav-cta">문의하기</a>
   </nav>
 </header>
 
 <main>
-  <!-- ============ NOW : 진행 중인 프로젝트 ============ -->
-  <section class="now" id="now" aria-labelledby="nowTitle">
-    <div class="now-inner">
-      <div class="now-head">
-        <p class="now-badge"><i></i>NOW · 진행 중인 프로젝트</p>
-        <h1 id="nowTitle">카툰K-공감 <span>2027년 1월호 시안</span></h1>
-        <p class="now-lead">“새해, 일상을 바꾸는 따뜻한 정책” — 빛툰이 기획·제작한 정책만화 시안을 <b>책자형(28쪽)</b>, <b>웹툰형 2편</b>, <b>영상 1편</b>으로 공개합니다.</p>
-      </div>
-
-      <div class="now-tabs" role="tablist" aria-label="시안 보기 방식">
-        <button role="tab" aria-selected="true" data-tab="book"><small>책자형</small>2027년 1월호 시안 <em>28쪽</em></button>
-        <button role="tab" aria-selected="false" data-tab="ourfamily"><small>웹툰</small>우리가족 정책일기 1화</button>
-        <button role="tab" aria-selected="false" data-tab="grandma"><small>웹툰</small>할머니의 수상한 거래</button>
-        <button role="tab" aria-selected="false" data-tab="video"><small>영상</small>우리가족 정책일기 1화</button>
-      </div>
-
-      <!-- 책자 -->
-      <div class="now-panel" data-panel="book">
-        <div class="book" id="book">
-          <div class="book-bar">
-            <span class="book-pg" id="bookPg">1 / 28</span>
-            <div class="book-actions">
-              <a class="chip" href="feature/cartoonk-2027-01.pdf" target="_blank" rel="noopener">PDF 원본 열기</a>
-              <a class="chip" href="feature/cartoonk-2027-01.pdf" download>PDF 내려받기 <small>6.5MB</small></a>
-              <button class="chip chip-ink" data-fs="book">전체화면</button>
-            </div>
-          </div>
-          <div class="book-stage" id="bookStage">
-            <button class="book-arrow prev" aria-label="이전 쪽">‹</button>
-            <div class="spread" id="spread"></div>
-            <button class="book-arrow next" aria-label="다음 쪽">›</button>
-          </div>
-          <div class="book-thumbs" id="bookThumbs"></div>
-        </div>
-        <aside class="toc">
-          <p class="toc-label">시안 수록 내용</p>
-          <ol id="toc"></ol>
-          <dl class="spec">
-            <div><dt>판형</dt><dd>188 × 257mm · 28쪽</dd></div>
-            <div><dt>구성</dt><dd>연중기획 웹툰 · 청년정책 커버스토리 · 정책 한눈에</dd></div>
-            <div><dt>제작</dt><dd>빛툰 (기획 · 글 · 그림 · 편집)</dd></div>
-          </dl>
-        </aside>
-      </div>
-
-      <!-- 웹툰 1 -->
-      <div class="now-panel" data-panel="ourfamily" hidden>
-        <div class="toon-wrap">
-          <div class="toon-side">
-            <img src="feature/ourfamily-cover.jpg" alt="우리가족 정책일기 1화 표지" loading="lazy">
-            <p class="toon-kicker">연중기획 · 연말정산 편</p>
-            <h3>우리가족 정책일기 1화</h3>
-            <p>3세대 가족이 겪는 생애주기 정책을 따라가는 연중기획 웹툰입니다.</p>
-            <p class="toon-credit">글·그림 <b>양석환</b> · 책자 3쪽 수록</p>
-            <button class="chip chip-ink" data-fs="ourfamily">전체화면으로 읽기</button>
-          </div>
-          <div class="toon" id="toon-ourfamily" tabindex="0" aria-label="우리가족 정책일기 1화 웹툰"></div>
-        </div>
-      </div>
-
-      <!-- 웹툰 2 -->
-      <div class="now-panel" data-panel="grandma" hidden>
-        <div class="toon-wrap">
-          <div class="toon-side">
-            <img src="feature/grandma-cover.jpg" alt="할머니의 수상한 거래 표지" loading="lazy">
-            <p class="toon-kicker">국민주권정부 청년정책 커버스토리</p>
-            <h3>할머니의 수상한 거래</h3>
-            <p>청년정책을 할머니와 손주의 이야기로 풀어낸 커버스토리 웹툰입니다.</p>
-            <p class="toon-credit">글·그림 <b>온새미로</b> · 책자 13쪽 수록</p>
-            <button class="chip chip-ink" data-fs="grandma">전체화면으로 읽기</button>
-          </div>
-          <div class="toon" id="toon-grandma" tabindex="0" aria-label="할머니의 수상한 거래 웹툰"></div>
-        </div>
-      </div>
-
-      <!-- 영상 -->
-      <div class="now-panel" data-panel="video" hidden>
-        <figure class="video-box">
-          <video id="nowVideo" controls playsinline preload="metadata" poster="feature/video-poster.jpg">
-            <source src="media/ourfamily-ep01.mp4" type="video/mp4">
-            이 브라우저는 동영상 재생을 지원하지 않습니다. <a href="media/ourfamily-ep01.mp4">영상 파일 열기</a>
-          </video>
-          <figcaption><b>우리가족 정책일기 1화</b> 영상판 · 연중기획 · 연말정산 편 · 3분 13초</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ 회사 소개 (짧게) ============ -->
   <section class="intro">
     <div class="intro-text">
       <p class="kicker">만화 전문 출판사 · since 2006</p>
-      <h2>어려운 지식을<br><mark>쉬운 만화</mark>로 밝힙니다</h2>
+      <h1>어려운 지식을<br><mark>쉬운 만화</mark>로 밝힙니다</h1>
       <p class="lead">빛툰은 정책·홍보만화, 학습·역사만화, 특수학교 교과서 삽화를 만듭니다. 기획과 콘티부터 캐릭터 디자인, 펜터치, 채색, 편집까지 한 팀이 끝까지 책임지며, 분야별 협력 작가들과 함께 규모 있는 프로젝트를 진행합니다.</p>
     </div>
     <div class="intro-art" aria-hidden="true" id="introArt"></div>
@@ -154,7 +65,7 @@
     <div><strong>2002</strong><span>대표 작가 만화 활동 시작</span></div>
     <div><strong id="statUnits">96</strong><span>포트폴리오 수록 프로젝트</span></div>
     <div><strong>10여 권</strong><span>특수학교 교과서 삽화</span></div>
-    <div><strong>7명</strong><span>빛툰과 협력 작가진</span></div>
+    <div><strong>8명</strong><span>빛툰 작가진 · 스태프</span></div>
   </section>
 
   <!-- ============ 빛툰 포트폴리오 ============ -->
@@ -181,7 +92,7 @@
   <section class="section artists" id="artists">
     <div class="section-head">
       <p class="eyebrow">Artists</p>
-      <h2>협력 작가</h2>
+      <h2>협력 작가 · 스태프</h2>
       <p class="section-sub">장르와 규모에 맞춰 빛툰과 오랫동안 함께해 온 작가들이 팀을 이룹니다. 작품을 누르면 페이지를 넘겨 볼 수 있습니다.</p>
     </div>
     <div class="artist-jump" id="artistJump"></div>
@@ -268,12 +179,13 @@
       <h3 id="lbTitle"></h3>
       <p id="lbDesc"></p>
       <p class="lb-count" id="lbCount"></p>
+      <p class="lb-links" id="lbLinks" hidden></p>
     </div>
     <div class="lb-thumbs" id="lbThumbs"></div>
   </div>
 </div>
 
-<script src="js/data.js?v=20261207"></script>
-<script src="js/main.js?v=20261207"></script>
+<script src="js/data.js?v=20261208d"></script>
+<script src="js/main.js?v=20261208d"></script>
 </body>
 </html>
