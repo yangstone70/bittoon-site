@@ -75,7 +75,7 @@
     fsFocus = document.activeElement;
     pushOverlay();
     $("#fsTitle").textContent = w.title;
-    fsBody.innerHTML = `<div class="toon-col">${D.feature[w.toon].map(([f, wd, ht], i) =>
+    fsBody.innerHTML = `<div class="toon-col"${w.colw ? ` style="width:min(${w.colw}px,100%)"` : ""}>${D.feature[w.toon].map(([f, wd, ht], i) =>
       `<img src="feature/${w.toon}/${f}" width="${wd}" height="${ht}" alt="${i === 0 ? esc(w.title) + " 본문 시작" : ""}" loading="${i < 3 ? "eager" : "lazy"}" decoding="async">`).join("")}</div><p class="toon-end">— 끝 —</p>`;
     fs.hidden = false; document.body.classList.add("lb-open");
     fsBody.scrollTop = 0;
